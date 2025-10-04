@@ -1,0 +1,72 @@
+# pyproject.toml
+
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "iptools"
+version = "0.1.0"                      # Keep in sync with iptools/__init__.py __version__
+description = "IPv4/IPv6 converters, subnet math, and decimal/binary helpers with a clean CLI."
+readme = "README.md"
+requires-python = ">=3.8"
+license = { text = "MIT" }
+authors = [
+  { name = "EdgeMind Studio tooling (ChatGPT)" }
+]
+keywords = ["ipv4", "ipv6", "subnet", "cidr", "networking", "binary", "converter"]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Intended Audience :: Developers",
+  "Intended Audience :: System Administrators",
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3 :: Only",
+  "Programming Language :: Python :: 3.8",
+  "Programming Language :: Python :: 3.9",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Topic :: Internet",
+  "Topic :: System :: Networking",
+  "Topic :: Utilities",
+]
+
+# No runtime dependencies (stdlib only)
+dependencies = []
+
+[project.urls]
+Homepage = "https://example.com/iptools"
+Repository = "https://example.com/iptools/repo"
+Issues = "https://example.com/iptools/issues"
+
+[project.scripts]
+iptools = "iptools.cli:main"
+
+[tool.setuptools]
+# Automatically find the iptools/ package
+packages = ["iptools", "iptools.core"]
+
+[tool.pytest.ini_options]
+addopts = "-q"
+testpaths = ["tests"]
+
+# Optional developer tooling
+[project.optional-dependencies]
+dev = [
+  "pytest>=7.0",
+  "ruff>=0.5.0",
+  "black>=24.0",
+]
+
+[tool.black]
+target-version = ["py38"]
+line-length = 100
+
+[tool.ruff]
+line-length = 100
+target-version = "py38"
+select = ["E", "F", "I"]
+fix = true
+
