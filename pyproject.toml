@@ -5,7 +5,7 @@ requires = ["setuptools>=68", "wheel"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "iptools"
+name = "ipconvert-tools"
 version = "0.1.0"                      # Keep in sync with iptools/__init__.py __version__
 description = "IPv4/IPv6 converters, subnet math, and decimal/binary helpers with a clean CLI."
 readme = "README.md"
